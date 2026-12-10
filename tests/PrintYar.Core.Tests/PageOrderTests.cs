@@ -47,6 +47,26 @@ namespace PrintYar.Core.Tests
         }
 
         [TestMethod]
+        public void DuplexPlanReversesBacksAndCountsSheets()
+        {
+            var plan = DuplexPlanner.Build(10, "1-10", true);
+            CollectionAssert.AreEqual(new[] { 1, 3, 5, 7, 9 }, plan.FrontPages.ToArray());
+            CollectionAssert.AreEqual(new[] { 10, 8, 6, 4, 2 }, plan.BackPages.ToArray());
+            Assert.AreEqual(5, plan.SheetCount);
+            Assert.IsFalse(plan.LastSheetBackIsBlank);
+        }
+
+        [TestMethod]
+        public void DuplexPlanOddCountLeavesLastBackBlank()
+        {
+            var plan = DuplexPlanner.Build(5, "همه", true);
+            CollectionAssert.AreEqual(new[] { 1, 3, 5 }, plan.FrontPages.ToArray());
+            CollectionAssert.AreEqual(new[] { 4, 2 }, plan.BackPages.ToArray());
+            Assert.AreEqual(3, plan.SheetCount);
+            Assert.IsTrue(plan.LastSheetBackIsBlank);
+        }
+
+        [TestMethod]
         public void AcceptsPersianDigitsAndDeduplicatesOverlaps()
         {
             CollectionAssert.AreEqual(
