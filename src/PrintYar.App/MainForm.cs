@@ -490,7 +490,7 @@ namespace PrintYar.App
             try
             {
                 next = new DocumentRenderer(path);
-                if (next.Pages.Count < 1) throw new InvalidDataException("PDF صفحه‌ای ندارد.");
+                if (next.Pages.Count() < 1) throw new InvalidDataException("PDF صفحه‌ای ندارد.");
                 var previous = _renderer;
                 _renderer = next;
                 next = null;
@@ -499,7 +499,7 @@ namespace PrintYar.App
                 if (previous != null) previous.Dispose();
                 _fileLabel.Text = Path.GetFileName(path);
                 _fileLabel.ToolTipTextSafe(path);
-                _pageCountLabel.Text = "از " + _renderer.Pages.Count;
+                _pageCountLabel.Text = "از " + _renderer.Pages.Count();
                 _pageBox.Text = "1";
                 RenderPreview();
                 _statusLabel.Text = "PDF آمادهٔ چاپ است؛ صفحهٔ اول در پیش‌نمایش دیده می‌شود.";
@@ -548,10 +548,10 @@ namespace PrintYar.App
 
         private void RenderPreview()
         {
-            if (_renderer == null || _renderer.Pages.Count == 0) return;
+            if (_renderer == null || _renderer.Pages.Count() == 0) return;
             try
             {
-                var page = _renderer.Pages[_currentPage - 1];
+                var page = _renderer.GetPage(_currentPage);
                 var logical = page.GetViewSize(1.0);
                 var maxDimension = Math.Max(logical.Width, logical.Height);
                 var scale = Math.Min(120.0 / 72.0, 1700.0 / Math.Max(1.0, maxDimension));
@@ -561,9 +561,9 @@ namespace PrintYar.App
                 _preview.Image = image;
                 if (old != null) old.Dispose();
                 _pageBox.Text = _currentPage.ToString();
-                _pageCountLabel.Text = "از " + _renderer.Pages.Count;
+                _pageCountLabel.Text = "از " + _renderer.Pages.Count();
                 _previousButton.Enabled = _currentPage > 1 && !_busy;
-                _nextButton.Enabled = _currentPage < _renderer.Pages.Count && !_busy;
+                _nextButton.Enabled = _currentPage < _renderer.Pages.Count() && !_busy;
             }
             catch (Exception ex)
             {
@@ -575,7 +575,7 @@ namespace PrintYar.App
         {
             if (_renderer == null || _busy) return;
             var next = _currentPage + delta;
-            if (next < 1 || next > _renderer.Pages.Count) return;
+            if (next < 1 || next > _renderer.Pages.Count()) return;
             _currentPage = next;
             RenderPreview();
         }
@@ -599,9 +599,9 @@ namespace PrintYar.App
             if (_renderer == null || _busy) return;
             int page;
             var text = NormalizeDigits(_pageBox.Text.Trim());
-            if (!int.TryParse(text, out page) || page < 1 || page > _renderer.Pages.Count)
+            if (!int.TryParse(text, out page) || page < 1 || page > _renderer.Pages.Count())
             {
-                _statusLabel.Text = "شمارهٔ صفحه باید بین ۱ و " + _renderer.Pages.Count + " باشد.";
+                _statusLabel.Text = "شمارهٔ صفحه باید بین ۱ و " + _renderer.Pages.Count() + " باشد.";
                 _pageBox.Text = _currentPage.ToString();
                 return;
             }
@@ -650,7 +650,7 @@ namespace PrintYar.App
         private IReadOnlyList<int> BuildCurrentPages(bool forDuplex)
         {
             var selection = forDuplex ? PageSelection.All : SelectedPageSelection();
-            return PageOrder.Build(_renderer.Pages.Count, _rangeBox.Text, selection, forDuplex ? false : _reverseCheck.Checked);
+            return PageOrder.Build(_renderer.Pages.Count(), _rangeBox.Text, selection, forDuplex ? false : _reverseCheck.Checked);
         }
 
         private PageSelection SelectedPageSelection()
@@ -689,7 +689,7 @@ namespace PrintYar.App
             _grayscaleCheck.Enabled = !_busy;
             _pageBox.Enabled = !_busy && hasDocument;
             _previousButton.Enabled = !_busy && hasDocument && _currentPage > 1;
-            _nextButton.Enabled = !_busy && hasDocument && _currentPage < (_renderer == null ? 0 : _renderer.Pages.Count);
+            _nextButton.Enabled = !_busy && hasDocument && _currentPage < (_renderer == null ? 0 : _renderer.Pages.Count());
             _printButton.Enabled = !_busy && hasDocument && hasPrinter && hasPaper && validPlan;
             _duplexButton.Enabled = !_busy && hasDocument && hasPrinter && hasPaper && validDuplexPlan;
             _cancelButton.Enabled = _busy;
