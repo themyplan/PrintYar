@@ -776,7 +776,9 @@ namespace PrintYar.App
                 if (secondPass.Length > 0)
                 {
                     var promptText = firstPass.Length > 0
-                        ? "دسته را برگردان و در سینی بگذار، بعد ادامه را بزن"
+                        ? (plan.LastSheetBackIsBlank
+                            ? "دسته را برگردان. برگِ آخر (صفحهٔ " + odd[odd.Count - 1] + ") پشتش سفید می‌ماند؛ آن را از دسته بردار و کنار بگذار، بقیه را در سینی بگذار، بعد ادامه را بزن."
+                            : "دسته را برگردان و در سینی بگذار، بعد ادامه را بزن.")
                         : "در بازهٔ انتخاب‌شده صفحهٔ فردی برای چاپ نیست. کاغذ را برای چاپ روی دیگر آماده کن، بعد ادامه را بزن.";
                     if (!DuplexContinueDialog.Show(this, promptText))
                     {
