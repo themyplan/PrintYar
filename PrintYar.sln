@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrintYar.Core", "src\PrintYar.Core\PrintYar.Core.csproj", "{9D7832C1-1BC9-4BA9-BC94-1F59A0279C7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrintYar.App", "src\PrintYar.App\PrintYar.App.csproj", "{1A5A2B92-92A5-4F13-941F-6280F69C86A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrintYar.Core.Tests", "tests\PrintYar.Core.Tests\PrintYar.Core.Tests.csproj", "{A0E439BA-4BF6-4210-AB45-DF449D622F71}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9D7832C1-1BC9-4BA9-BC94-1F59A0279C7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D7832C1-1BC9-4BA9-BC94-1F59A0279C7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D7832C1-1BC9-4BA9-BC94-1F59A0279C7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D7832C1-1BC9-4BA9-BC94-1F59A0279C7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A5A2B92-92A5-4F13-941F-6280F69C86A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A5A2B92-92A5-4F13-941F-6280F69C86A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A5A2B92-92A5-4F13-941F-6280F69C86A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A5A2B92-92A5-4F13-941F-6280F69C86A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0E439BA-4BF6-4210-AB45-DF449D622F71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0E439BA-4BF6-4210-AB45-DF449D622F71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0E439BA-4BF6-4210-AB45-DF449D622F71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0E439BA-4BF6-4210-AB45-DF449D622F71}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
