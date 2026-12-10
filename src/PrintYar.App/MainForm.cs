@@ -747,11 +747,11 @@ namespace PrintYar.App
                     return;
                 }
 
-                var allPages = BuildCurrentPages(true);
-                var odd = allPages.Where(p => p % 2 == 1).ToList();
-                var even = allPages.Where(p => p % 2 == 0).ToList();
-                var expectedSheets = Math.Max(odd.Count, even.Count) * copies;
-                var warning = allPages.Count % 2 == 1
+                var plan = DuplexPlanner.Build(_renderer.Pages.Count(), _rangeBox.Text, _reverseEvenCheck.Checked);
+                var odd = plan.FrontPages;
+                var even = plan.BackPages;
+                var expectedSheets = plan.SheetCount * copies;
+                var warning = plan.LastSheetBackIsBlank
                     ? "\nتعداد صفحه‌های انتخاب‌شده فرد است؛ یک روی برگه بدون پشت می‌ماند و پشت آن خالی خواهد بود."
                     : string.Empty;
                 var text = "دستیار دوروی دستی آماده است.\n" +
@@ -764,9 +764,7 @@ namespace PrintYar.App
                     return;
 
                 var firstPass = RepeatForCopies(odd, copies);
-                var secondPages = new List<int>(even);
-                if (_reverseEvenCheck.Checked) secondPages.Reverse();
-                var secondPass = RepeatForCopies(secondPages, copies);
+                var secondPass = RepeatForCopies(even, copies);
                 var batchOptions = CreateBatchOptions(new int[0]);
 
                 if (firstPass.Length > 0)
