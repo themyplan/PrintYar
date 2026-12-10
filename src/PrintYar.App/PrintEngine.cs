@@ -196,8 +196,17 @@ namespace PrintYar.App
             var scale = GetScale(pageSize, bounds, options);
             var widthHundredths = pageSize.Width / 72.0 * scale * 100.0;
             var heightHundredths = pageSize.Height / 72.0 * scale * 100.0;
-            var pixelWidth = Math.Max(1, (int)Math.Ceiling(widthHundredths * RenderDpi / 100.0));
-            var pixelHeight = Math.Max(1, (int)Math.Ceiling(heightHundredths * RenderDpi / 100.0));
+            double pixelWidthD = widthHundredths * RenderDpi / 100.0;
+            double pixelHeightD = heightHundredths * RenderDpi / 100.0;
+            const long maxPixels = 40L * 1000L * 1000L;
+            if (pixelWidthD * pixelHeightD > maxPixels)
+            {
+                var factor = Math.Sqrt(maxPixels / (pixelWidthD * pixelHeightD));
+                pixelWidthD *= factor;
+                pixelHeightD *= factor;
+            }
+            var pixelWidth = Math.Max(1, (int)Math.Floor(pixelWidthD));
+            var pixelHeight = Math.Max(1, (int)Math.Floor(pixelHeightD));
 
             // Render only the current page at the exact printed size; never cache the whole document.
             return renderer.Render(page, new SizeF(pixelWidth, pixelHeight));
