@@ -116,4 +116,28 @@ namespace PrintYar.Core
             return new PageRangeException("بازهٔ صفحه نامعتبر است. نمونهٔ درست: ۱-۱۰ یا ۳،۵،۸-۱۲؛ شماره‌ها باید بین ۱ و تعداد صفحه‌های PDF باشند.");
         }
     }
+
+    public sealed class DuplexPlan
+    {
+        public DuplexPlan(IReadOnlyList<int> fronts, IReadOnlyList<int> backs, int sheets, bool lastBackBlank)
+        { FrontPages = fronts; BackPages = backs; SheetCount = sheets; LastSheetBackIsBlank = lastBackBlank; }
+        public IReadOnlyList<int> FrontPages { get; private set; }
+        public IReadOnlyList<int> BackPages { get; private set; }
+        public int SheetCount { get; private set; }
+        public bool LastSheetBackIsBlank { get; private set; }
+    }
+
+    public static class DuplexPlanner
+    {
+        public static DuplexPlan Build(int totalPages, string range, bool reverseBackPages)
+        {
+            var fronts = PageOrder.Build(totalPages, range, PageSelection.Odd, false);
+            List<int> backs;
+            try { backs = new List<int>(PageOrder.Build(totalPages, range, PageSelection.Even, false)); }
+            catch (PageRangeException) { backs = new List<int>(); }
+            if (reverseBackPages) backs.Reverse();
+            var sheets = Math.Max(fronts.Count, backs.Count);
+            return new DuplexPlan(fronts, backs.AsReadOnly(), sheets, fronts.Count > backs.Count);
+        }
+    }
 }
