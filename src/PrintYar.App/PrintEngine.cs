@@ -57,7 +57,7 @@ namespace PrintYar.App
             using (var renderer = new DocumentRenderer(options.FilePath))
             using (var document = new PrintDocument())
             {
-                if (renderer.Pages.Count < 1)
+                if (renderer.Pages.Count() < 1)
                     throw new InvalidOperationException("فایل PDF صفحه‌ای برای چاپ ندارد.");
 
                 document.DocumentName = System.IO.Path.GetFileName(options.FilePath);
@@ -85,7 +85,7 @@ namespace PrintYar.App
                         MarginHundredthsInch, MarginHundredthsInch);
                     if (pageIndex >= options.PageNumbers.Length) return;
 
-                    var page = renderer.Pages[options.PageNumbers[pageIndex] - 1];
+                    var page = renderer.GetPage(options.PageNumbers[pageIndex]);
                     var size = page.GetViewSize(1.0);
                     e.PageSettings.Landscape = options.Orientation == OrientationMode.Landscape ||
                         (options.Orientation == OrientationMode.Auto && size.Width > size.Height);
@@ -107,10 +107,10 @@ namespace PrintYar.App
                     }
 
                     var pageNumber = options.PageNumbers[pageIndex];
-                    if (pageNumber < 1 || pageNumber > renderer.Pages.Count)
+                    if (pageNumber < 1 || pageNumber > renderer.Pages.Count())
                         throw new InvalidOperationException("شمارهٔ صفحهٔ انتخاب‌شده از تعداد صفحه‌های PDF بیشتر است.");
 
-                    var page = renderer.Pages[pageNumber - 1];
+                    var page = renderer.GetPage(pageNumber);
                     var bounds = GetSafePrintBounds(e);
                     if (bounds.Width <= 1 || bounds.Height <= 1)
                         throw new InvalidOperationException("ناحیهٔ قابل چاپ این چاپگر معتبر نیست.");
